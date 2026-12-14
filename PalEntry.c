@@ -30,11 +30,13 @@
                   Added more 'const' qualifiers to declarations.
   CJB: 13-May-26: Use int instead of unsigned int for component values.
    CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 14-Dec-26: Use 32-bit arithmetic for brightness scaling and colour
+                  distance on targets with 16-bit int.
 */
 
 /* ISO library headers */
 #include <stddef.h>
-#include <limits.h>
+#include <stdint.h>
 
 /* Local headers */
 #include "Internal/CBOSMisc.h"
@@ -47,10 +49,11 @@
 
 #define CLIP_COMPONENT(comp) comp = clip_component(comp, #comp)
 
-/* Other numeric constants */
+/* The fixed-point scale does not fit in a 16-bit int. */
+#define FixedPointOne (UINT32_C(1) << 24)
+
 enum
 {
-  FixedPointOne = 1 << 24,
   /* Weights given to each colour component when comparing palette entries.
      OS 2 ColourTrans used R2,G3,B1 whereas OS 3 ColourTrans uses R2,G4,B1. */
   RedWeight     = 2,
@@ -112,7 +115,9 @@ static int find_nearest(PaletteEntry const palette[],
                         int const green,
                         int const blue)
 {
-  int least_dist = INT_MAX, nearest = 0;
+  /* 7 * 255 * 255 exceeds a 16-bit int. */
+  int32_t least_dist = INT32_MAX;
+  int nearest = 0;
 
   assert(palette != NULL);
   assert(ncols > 0);
@@ -122,13 +127,13 @@ static int find_nearest(PaletteEntry const palette[],
 
   for (int index = 0; index < ncols; index++)
   {
-    int const red_diff = PALETTE_GET_RED(palette[index]) - red,
-              green_diff = PALETTE_GET_GREEN(palette[index]) - green,
-              blue_diff = PALETTE_GET_BLUE(palette[index]) - blue;
+    int32_t const red_diff = PALETTE_GET_RED(palette[index]) - red,
+                  green_diff = PALETTE_GET_GREEN(palette[index]) - green,
+                  blue_diff = PALETTE_GET_BLUE(palette[index]) - blue;
 
     /* Like ColourTrans we use a least squares function,
        but we have control over the weights */
-    int const dist =
+    int32_t const dist =
            RedWeight * red_diff * red_diff +
            GreenWeight * green_diff * green_diff +
            BlueWeight * blue_diff * blue_diff;
