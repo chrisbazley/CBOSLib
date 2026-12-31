@@ -21,10 +21,11 @@
   CJB: 30-Oct-21: Created this source file.
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 
 /* Acorn C/C++ library headers */
 #include "kernel.h"
@@ -67,7 +68,7 @@ _Optional _kernel_oserror *wimp_drag_box2(WimpDragBox *const block,
   _Optional _kernel_oserror *const e = _kernel_swi(Wimp_DragBox, &regs, &regs);
   if (e)
   {
-    DEBUGF("WDragBox2: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("WDragBox2: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
 
   return e;

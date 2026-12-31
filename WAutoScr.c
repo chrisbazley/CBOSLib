@@ -25,10 +25,11 @@
   CJB: 13-May-26: Assert narrow enough status returned by the SWI and
                   explicitly convert it to type unsigned int.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <limits.h>
 
 /* Acorn C/C++ library headers */
@@ -60,7 +61,7 @@ _Optional _kernel_oserror *wimp_auto_scroll(unsigned int const flags,
   _Optional _kernel_oserror *const e = _kernel_swi(Wimp_AutoScroll, &regs, &regs);
   if (e)
   {
-    DEBUGF("WAutoScroll: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("WAutoScroll: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   else if (status)
   {

@@ -20,9 +20,11 @@
 /* History:
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 16-May-26: Add casts to suppress compiler warnings.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 #include <limits.h>
 
@@ -68,7 +70,7 @@ _Optional _kernel_oserror *os_word_set_pointer_bbox(const BBox *const bbox)
   {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("SetPtrBBox: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("SetPtrBBox: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
 
   return e;

@@ -2,6 +2,7 @@
  * Copyright (C) 2026 Christopher Bazley
  */
 #undef NDEBUG
+#include <stdint.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdio.h>
@@ -16,7 +17,7 @@ static MessagesFD *expected_file = &file;
 static _kernel_oserror error;
 static bool fail_measure, fail_write;
 
-_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int errnum,
+_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int32_t errnum,
   const char *token, size_t nparam, ...)
 {
   assert(!mfd);

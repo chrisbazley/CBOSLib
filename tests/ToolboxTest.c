@@ -2,6 +2,7 @@
  * Copyright (C) 2026 Christopher Bazley
  */
 #undef NDEBUG
+#include <stdint.h>
 #include <assert.h>
 #include <limits.h>
 #include <string.h>
@@ -88,7 +89,7 @@ _kernel_oserror *textarea_get_text(unsigned int flags, ObjectId object,
   return get_text(Getter_TextArea, flags, object, component, buffer, size, nbytes);
 }
 
-_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int errnum,
+_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int32_t errnum,
   const char *token, size_t nparam, ...)
 {
   (void)errnum;

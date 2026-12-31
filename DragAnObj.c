@@ -24,6 +24,7 @@
                   of the renderer function and for its parameter values
                   (for portability).
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -76,7 +77,7 @@ _Optional _kernel_oserror *drag_an_object_start(unsigned int flags,
   e = _kernel_swi(DragAnObject_Start, &regs, &regs);
   if (e != NULL)
   {
-    DEBUGF("DragAnObj: SWI error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("DragAnObj: SWI error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
 
   return e;
@@ -91,7 +92,7 @@ _Optional _kernel_oserror *drag_an_object_stop(void)
   e = _kernel_swi(DragAnObject_Stop, &regs, &regs);
   if (e != NULL)
   {
-    DEBUGF("DragAnObj: SWI error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("DragAnObj: SWI error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
 
   return e;

@@ -20,10 +20,11 @@
 /* History:
   CJB: 21-Sep-26: Created this source file.
   CJB: 27-Sep-26: Narrow the value pointer after checking it for null.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -70,7 +71,7 @@ _Optional _kernel_oserror *os_set_var_val(const char *name,
 
   if (e != NULL)
   {
-    DEBUGF("SetVarVal: SWI returned error 0x%x '%s'\n",
+    DEBUGF("SetVarVal: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   return e;

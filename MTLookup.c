@@ -32,10 +32,11 @@
   CJB: 12-May-26: Handle mixed-signedness calculations more carefully.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
   CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <stddef.h>
 #include <stdarg.h>
 
@@ -141,7 +142,7 @@ _Optional _kernel_oserror *messagetrans_vlookup(_Optional MessagesFD   *mfd,
     }
     else
     {
-      DEBUGF("MTLookup: SWI error 0x%x '%s' (1)\n", e->errnum, e->errmess);
+      DEBUGF("MTLookup: SWI error %" PRId32 " '%s' (1)\n", e->errnum, e->errmess);
     }
   }
 
@@ -169,7 +170,7 @@ _Optional _kernel_oserror *messagetrans_vlookup(_Optional MessagesFD   *mfd,
     }
     else
     {
-      DEBUGF("MTLookup: SWI error 0x%x '%s' (2)\n", e->errnum, e->errmess);
+      DEBUGF("MTLookup: SWI error %" PRId32 " '%s' (2)\n", e->errnum, e->errmess);
     }
   }
 

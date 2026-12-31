@@ -23,6 +23,7 @@
   CJB: 13-May-26: Assert SWI results are small enough and explicitly
                   convert them to type int.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -84,7 +85,7 @@ _Optional _kernel_oserror *os_sprite_op_read_sprite_info(
   }
   else
   {
-    DEBUGF("SprReadInf: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("SprReadInf: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }

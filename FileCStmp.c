@@ -19,11 +19,12 @@
 
 /* History:
   CJB: 21-Sep-26: Created this source file.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
 #include <stddef.h>
-#include <stdint.h>
+#include <inttypes.h>
 
 /* Acorn C/C++ library headers */
 #include "kernel.h"
@@ -63,7 +64,7 @@ _Optional _kernel_oserror *os_file_create_stamped(const char *f,
   if (_kernel_osfile(OS_File_CreateStampedFile, f, &kosfb) == _kernel_ERROR) {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("FileCStmp: _kernel_osfile set error %d:%s\n",
+    DEBUGF("FileCStmp: _kernel_osfile set error %" PRId32 ":%s\n",
            e->errnum, e->errmess);
   } else {
     e = NULL;

@@ -141,4 +141,7 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND
     add_executable(ToolboxTests tests/ToolboxTest.c)
     target_link_libraries(ToolboxTests PRIVATE CBOS)
     add_test(NAME ToolboxTests COMMAND ToolboxTests)
+    add_executable(ErrorLookupTests tests/ErrorLookupTest.c)
+    target_link_libraries(ErrorLookupTests PRIVATE CBOS)
+    add_test(NAME ErrorLookupTests COMMAND ErrorLookupTests)
 endif()

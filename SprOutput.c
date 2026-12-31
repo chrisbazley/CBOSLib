@@ -23,6 +23,7 @@
   CJB: 11-May-26: Use intptr_t for reason in SpriteRestoreOutputBlock.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
   CJB: 21-Sep-26: Fix a missed typed pointer conversion to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -100,7 +101,7 @@ static _Optional _kernel_oserror *switch_output_common(SpriteAreaHeader *const a
         e = _kernel_swi(OS_SpriteOp, &regs, &regs);
         if (e != NULL)
         {
-          DEBUGF("SprOutput: SWI error 0x%x '%s' (1)\n",
+          DEBUGF("SprOutput: SWI error %" PRId32 " '%s' (1)\n",
                  e->errnum, e->errmess);
         }
         else if (output != NULL)
@@ -123,7 +124,7 @@ static _Optional _kernel_oserror *switch_output_common(SpriteAreaHeader *const a
   }
   else
   {
-    DEBUGF("SprOutput: SWI error 0x%x '%s' (1)\n", e->errnum, e->errmess);
+    DEBUGF("SprOutput: SWI error %" PRId32 " '%s' (1)\n", e->errnum, e->errmess);
   }
   return e;
 }
