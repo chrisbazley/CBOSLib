@@ -2,6 +2,7 @@
  * Copyright (C) 2026 Christopher Bazley
  */
 #undef NDEBUG
+#include <stdint.h>
 #include <assert.h>
 #include <limits.h>
 #include <string.h>
@@ -15,7 +16,7 @@ static bool fail_measure, fail_write;
 static _kernel_oserror error;
 static const char canonical[] = "ADFS::0.$.file";
 
-_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int errnum,
+_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int32_t errnum,
   const char *token, size_t nparam, ...)
 {
   (void)mfd; (void)nparam;

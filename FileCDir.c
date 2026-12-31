@@ -22,9 +22,11 @@
   CJB: 18-Apr-15: Assertions are now provided by debug.h.
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 07-Jul-26: Declare _kernel_osfile_block with an initialiser.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -55,7 +57,7 @@ _Optional _kernel_oserror *os_file_create_dir(const char *f, int n)
   if (_kernel_osfile(OS_File_CreateDirectory, f, &kosfb) == _kernel_ERROR) {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("FileCDir: _kernel_osfile set error %d:%s\n",
+    DEBUGF("FileCDir: _kernel_osfile set error %" PRId32 ":%s\n",
            e->errnum, e->errmess);
   } else {
     e = NULL;

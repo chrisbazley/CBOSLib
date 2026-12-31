@@ -24,10 +24,11 @@
                   type int and explicity convert them to that type.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
   CJB: 21-Sep-26: Declare SWI registers with an initialiser.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <limits.h>
 
 /* Acorn C/C++ library headers */
@@ -77,7 +78,7 @@ _Optional _kernel_oserror *os_sprite_op_read_header(SpriteAreaHeader *const area
   }
   else
   {
-    DEBUGF("SprReadHdr: SWI returned error 0x%x '%s'\n",
+    DEBUGF("SprReadHdr: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   return e;

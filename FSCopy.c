@@ -22,10 +22,11 @@
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
   CJB: 18-Sep-26: Declare registers object with an initialiser.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -63,7 +64,7 @@ _Optional _kernel_oserror *os_fscontrol_copy(const char *src,
 
   if (e != NULL)
   {
-    DEBUGF("FSCopy: SWI returned error 0x%x '%s'\n",
+    DEBUGF("FSCopy: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   return e;

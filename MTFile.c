@@ -29,11 +29,12 @@
   CJB: 21-Sep-26: Declare variables when they are first assigned.
   CJB: 21-Sep-26: Declare SWI registers with initialisers.
   CJB: 26-Sep-26: Mark the optional file-info outputs as _Optional.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
 #include <limits.h>
-#include <stdint.h>
+#include <inttypes.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -78,7 +79,7 @@ _Optional _kernel_oserror *messagetrans_file_info(const char          *filename,
   }
   else
   {
-    DEBUGF("MTFile: SWI error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("MTFile: SWI error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }
@@ -105,7 +106,7 @@ _Optional _kernel_oserror *messagetrans_open_file(MessagesFD     *mfd,
   _Optional _kernel_oserror *e = _kernel_swi(MessageTrans_OpenFile, &regs, &regs);
   if (e != NULL)
   {
-    DEBUGF("MTFile: SWI error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("MTFile: SWI error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }
@@ -125,7 +126,7 @@ _Optional _kernel_oserror *messagetrans_close_file(MessagesFD *mfd)
   _Optional _kernel_oserror *e = _kernel_swi(MessageTrans_CloseFile, &regs, &regs);
   if (e != NULL)
   {
-    DEBUGF("MTFile: SWI error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("MTFile: SWI error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }

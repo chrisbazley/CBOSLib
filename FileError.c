@@ -26,9 +26,11 @@
   CJB: 10-May-25: os_file_generate_error shouldn't return pointer to optional.
   CJB: 07-Jul-26: Declare _kernel_osfile_block with an initialiser.
    CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -62,7 +64,7 @@ _kernel_oserror *os_file_generate_error(const char *f, int object_type)
 
   _Optional _kernel_oserror *e = _kernel_last_oserror();
   assert(e != NULL);
-  DEBUGF("FileError: _kernel_osfile set error %d:%s\n",
+  DEBUGF("FileError: _kernel_osfile set error %" PRId32 ":%s\n",
          e->errnum, e->errmess);
   return (_kernel_oserror *)e;
 }

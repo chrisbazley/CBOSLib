@@ -19,6 +19,7 @@
 
 /* History:
   CJB: 21-Sep-26: Created this source file.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -64,7 +65,7 @@ _Optional _kernel_oserror *taskmanager_enumerate_tasks(
   }
   else
   {
-    DEBUGF("TaskEnum: SWI returned error 0x%x '%s'\n",
+    DEBUGF("TaskEnum: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   return e;

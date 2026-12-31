@@ -22,9 +22,11 @@
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 28-Sep-26: Preserve the existing timer conversion pending a defined
                   64-bit host representation.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* Acorn C/C++ library headers */
+#include <inttypes.h>
 #include "kernel.h"
 #include "swis.h"
 
@@ -42,7 +44,7 @@ _Optional _kernel_oserror *os_read_monotonic_time(int *const time)
 
   if (e != NULL)
   {
-    DEBUGF("ReadTime: SWI returned error 0x%x '%s'\n",
+    DEBUGF("ReadTime: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   else

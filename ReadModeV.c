@@ -27,7 +27,7 @@
                   explicitly convert it to int.
   CJB: 06-Aug-26: Add missing _Optional qualifiers to the types of the
                   output parameters of os_read_mode_variable.
-
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -84,7 +84,7 @@ _Optional _kernel_oserror *os_read_mode_variable(int mode, ModeVar var,
   }
   else
   {
-    DEBUGF("ReadModeV: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("ReadModeV: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }

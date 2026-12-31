@@ -27,9 +27,11 @@
   CJB: 18-Apr-15: Assertions are now provided by debug.h.
   CJB: 11-Dec-20: Remove redundant use of the 'extern' keyword.
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -61,7 +63,7 @@ _Optional _kernel_oserror *os_word_read_real_time(OS_DateAndTime *time)
   {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("ReadClock: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("ReadClock: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   else
   {

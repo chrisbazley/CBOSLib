@@ -28,6 +28,7 @@
                   and hopefully more robust.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
   CJB: 21-Sep-26: Fix a missed typed pointer conversion to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -185,14 +186,14 @@ _Optional _kernel_oserror *colourtrans_generate_table(
         e = _kernel_swi(ColourTrans_GenerateTable, &regs, &regs);
         if (e != NULL)
         {
-          DEBUGF("ClrTrans: SWI error 0x%x '%s' (2)\n", e->errnum, e->errmess);
+          DEBUGF("ClrTrans: SWI error %" PRId32 " '%s' (2)\n", e->errnum, e->errmess);
         }
       }
     }
   }
   else
   {
-    DEBUGF("ClrTrans: SWI error 0x%x '%s' (1)\n", e->errnum, e->errmess);
+    DEBUGF("ClrTrans: SWI error %" PRId32 " '%s' (1)\n", e->errnum, e->errmess);
   }
   return e;
 }

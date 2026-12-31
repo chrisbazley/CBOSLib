@@ -25,9 +25,11 @@
   CJB: 16-May-26: Assert that the file attributes and length are
                   representable before explicitly converting their
                   types.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 #include <limits.h>
 
@@ -61,7 +63,7 @@ _Optional _kernel_oserror *os_file_read_cat_no_path(const char *f, OS_File_Catal
   if (catalogue_entry->object_type == _kernel_ERROR) {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("FileRCat: _kernel_osfile set error %d:%s\n", e->errnum, e->errmess);
+    DEBUGF("FileRCat: _kernel_osfile set error %" PRId32 ":%s\n", e->errnum, e->errmess);
   } else {
     e = NULL;
     catalogue_entry->load = kosfb.load;

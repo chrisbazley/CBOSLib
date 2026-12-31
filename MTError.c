@@ -27,10 +27,11 @@
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 21-Sep-26: Declare variables when they are first assigned.
                   Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <stddef.h>
 #include <stdarg.h>
 #include <string.h>
@@ -54,7 +55,7 @@ enum
 
 _kernel_oserror *messagetrans_error_lookup(
                          _Optional MessagesFD  *mfd,
-                         int                    errnum,
+                         int32_t                errnum,
                          const char            *token,
                          size_t                 nparam,
                          ...)
@@ -75,7 +76,7 @@ _kernel_oserror *messagetrans_error_lookup(
    didn't actually use it! */
 _kernel_oserror *messagetrans_error_vlookup(
                          _Optional MessagesFD  *mfd,
-                         int                    errnum,
+                         int32_t                errnum,
                          const char            *token,
                          size_t                 nparam,
                          va_list                params)
@@ -85,7 +86,7 @@ _kernel_oserror *messagetrans_error_vlookup(
   assert(token != NULL);
   assert(nparam <= MaxParameters);
 
-  DEBUGF("MTError: looking up error 0x%x '%s' in message file %p "
+  DEBUGF("MTError: looking up error %" PRId32 " '%s' in message file %p "
          "with %zu parameters\n", errnum, token, (void *)mfd, nparam);
 
   /* Fill out a temporary block with the error number and message token */
@@ -116,7 +117,7 @@ _kernel_oserror *messagetrans_error_vlookup(
   e = _kernel_swi(MessageTrans_ErrorLookup, &regs, &regs);
 
   assert(e != NULL);
-  DEBUGF("MTError: SWI error 0x%x '%s' (2)\n", e->errnum, e->errmess);
+  DEBUGF("MTError: SWI error %" PRId32 " '%s' (2)\n", e->errnum, e->errmess);
 
   return (_kernel_oserror *)e;
 }

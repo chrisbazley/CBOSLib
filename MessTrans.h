@@ -31,12 +31,14 @@ History:
   CJB: 07-May-25: Dogfooding the _Optional qualifier.
   CJB: 26-Sep-26: Mark the optional file-info outputs as _Optional.
   CJB: 09-Nov-26: Added string-buffer lookup veneers.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 #ifndef MessTrans_h
 #define MessTrans_h
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stddef.h>
 #include <stdarg.h>
 
@@ -143,7 +145,7 @@ _Optional _kernel_oserror *messagetrans_vlookup(_Optional MessagesFD   */*mfd*/,
 
 _kernel_oserror *messagetrans_error_lookup(
                                 _Optional MessagesFD */*mfd*/,
-                                int                   /*errnum*/,
+                                int32_t               /*errnum*/,
                                 const char           */*token*/,
                                 size_t                /*nparam*/,
                                 ...);
@@ -161,7 +163,7 @@ _kernel_oserror *messagetrans_error_lookup(
 
 _kernel_oserror *messagetrans_error_vlookup(
                                 _Optional MessagesFD  */*mfd*/,
-                                int                    /*errnum*/,
+                                int32_t                /*errnum*/,
                                 const char            */*token*/,
                                 size_t                 /*nparam*/,
                                 va_list                /*params*/);

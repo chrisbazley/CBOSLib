@@ -19,11 +19,12 @@
 
 /* History:
   CJB: 21-Sep-26: Created this source file.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
 #include <stddef.h>
-#include <stdint.h>
+#include <inttypes.h>
 
 /* Acorn C/C++ library headers */
 #include "kernel.h"
@@ -58,7 +59,7 @@ _Optional _kernel_oserror *os_fscontrol_wipe(const char *path,
 
   if (e != NULL)
   {
-    DEBUGF("FSWipe: SWI returned error 0x%x '%s'\n",
+    DEBUGF("FSWipe: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   return e;

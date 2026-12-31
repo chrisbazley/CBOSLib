@@ -26,6 +26,7 @@
   CJB: 13-May-26: Use type intptr_t for VDU variable values because some
                   values are addresses.
   CJB: 22-May-26: Ensure only void * is converted to intptr_t.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -66,7 +67,7 @@ _Optional _kernel_oserror *os_read_vdu_variables(const VDUVar vars[], intptr_t v
   }
   else
   {
-    DEBUGF("ReadVDUVar: SWI returned error 0x%x '%s'\n", e->errnum, e->errmess);
+    DEBUGF("ReadVDUVar: SWI returned error %" PRId32 " '%s'\n", e->errnum, e->errmess);
   }
   return e;
 }

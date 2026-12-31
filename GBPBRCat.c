@@ -33,6 +33,7 @@
   CJB: 28-Sep-26: Preserve pointer-sized directory handles on host builds.
   CJB: 28-Oct-26: Pass "*" to OS_GBPB when no wildcard pattern is supplied,
                   avoiding a null wildcard field.
+  CJB: 31-Dec-26: Print full-width error numbers.
  */
 
 /* ISO library headers */
@@ -101,7 +102,7 @@ os_gbpb_read_cat_no_path(const char *f, _Optional void *buffer,
   {
     e = _kernel_last_oserror();
     assert(e != NULL);
-    DEBUGF("GBPBRCat: _kernel_osgbpb set error %d:%s\n", e->errnum, e->errmess);
+    DEBUGF("GBPBRCat: _kernel_osgbpb set error %" PRId32 ":%s\n", e->errnum, e->errmess);
   }
   else
   {
